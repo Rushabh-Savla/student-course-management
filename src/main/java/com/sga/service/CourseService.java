@@ -5,9 +5,6 @@ import com.sga.entity.Course;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Service Interface for Course
- */
 public interface CourseService {
     
     Course createCourse(Course course);

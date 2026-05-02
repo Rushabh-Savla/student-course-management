@@ -12,9 +12,6 @@ import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.*;
 
-/**
- * Unit Tests for StudentRepository
- */
 @DataJpaTest
 public class StudentRepositoryTest {
 

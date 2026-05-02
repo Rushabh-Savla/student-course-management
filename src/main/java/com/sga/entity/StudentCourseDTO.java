@@ -1,9 +1,5 @@
 package com.sga.entity;
 
-/**
- * Data Transfer Object for Student-Course Join
- * Used to display joined data from both Student and Course tables
- */
 public class StudentCourseDTO {
 
     private Integer studentId;
@@ -13,8 +9,6 @@ public class StudentCourseDTO {
     private String courseCode;
     private String courseName;
     private String instructor;
-
-    // Constructor
     public StudentCourseDTO(Integer studentId, String studentName, String email,
                           Integer courseId, String courseCode, String courseName, String instructor) {
         this.studentId = studentId;
@@ -25,8 +19,6 @@ public class StudentCourseDTO {
         this.courseName = courseName;
         this.instructor = instructor;
     }
-
-    // Getters and Setters
     public Integer getStudentId() {
         return studentId;
     }

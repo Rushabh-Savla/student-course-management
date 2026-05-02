@@ -12,10 +12,6 @@ import org.springframework.context.annotation.Bean;
 import java.util.HashSet;
 import java.util.Set;
 
-/**
- * Main Spring Boot Application Class
- * Initializes the application and populates sample data
- */
 @SpringBootApplication
 public class StudentCourseManagementApplication {
 
@@ -23,13 +19,9 @@ public class StudentCourseManagementApplication {
         SpringApplication.run(StudentCourseManagementApplication.class, args);
     }
 
-    /**
-     * Initialize database with sample data on application startup
-     */
-    @Bean
+        @Bean
     public CommandLineRunner init(StudentService studentService, CourseService courseService) {
         return args -> {
-            // Create sample courses
             Course course1 = new Course("CS101", "Introduction to Java", 
                     "Learn the basics of Java programming", "Dr. Smith", 3, "Spring 2024", 30);
             Course course2 = new Course("CS201", "Advanced Java", 
@@ -61,8 +53,6 @@ public class StudentCourseManagementApplication {
             courseService.createCourse(course8);
             courseService.createCourse(course9);
             courseService.createCourse(course10);
-
-            // Create sample students
             Student student1 = new Student("John Doe", "john@example.com", "555-0101", "2024-01-15", 3.8);
             Student student2 = new Student("Jane Smith", "jane@example.com", "555-0102", "2024-01-16", 3.9);
             Student student3 = new Student("Bob Johnson", "bob@example.com", "555-0103", "2024-01-17", 3.5);
@@ -84,8 +74,6 @@ public class StudentCourseManagementApplication {
             studentService.createStudent(student8);
             studentService.createStudent(student9);
             studentService.createStudent(student10);
-
-            // Enroll students in courses
             studentService.enrollStudentInCourse(1, 1); // John in Java
             studentService.enrollStudentInCourse(1, 5); // John in Web Dev
             studentService.enrollStudentInCourse(2, 1); // Jane in Java

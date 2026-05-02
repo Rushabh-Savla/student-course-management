@@ -54,8 +54,7 @@
                 </div>
 
                 <div class="two-column">
-                    <!-- Enrolled Courses -->
-                    <div class="detail-card">
+                                        <div class="detail-card">
                         <h3>Enrolled Courses</h3>
                         <c:choose>
                             <c:when test="${empty enrolledCourses}">
@@ -88,8 +87,7 @@
                         </c:choose>
                     </div>
 
-                    <!-- Available Courses -->
-                    <div class="detail-card">
+                                        <div class="detail-card">
                         <h3>Available Courses</h3>
                         <c:choose>
                             <c:when test="${empty availableCourses}">

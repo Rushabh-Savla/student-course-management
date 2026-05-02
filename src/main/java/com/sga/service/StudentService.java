@@ -6,9 +6,6 @@ import com.sga.entity.StudentCourseDTO;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Service Interface for Student
- */
 public interface StudentService {
     
     Student createStudent(Student student);

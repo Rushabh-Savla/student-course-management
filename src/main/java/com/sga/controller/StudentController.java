@@ -14,10 +14,6 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Controller for Student Management
- * Handles all HTTP requests related to Student operations
- */
 @Controller
 @RequestMapping("/students")
 public class StudentController {
@@ -28,10 +24,7 @@ public class StudentController {
     @Autowired
     private CourseService courseService;
 
-    /**
-     * Display list of all students
-     */
-    @GetMapping
+        @GetMapping
     public String listStudents(Model model) {
         try {
             List<Student> students = studentService.getAllStudents();
@@ -43,19 +36,13 @@ public class StudentController {
         }
     }
 
-    /**
-     * Display student creation form
-     */
-    @GetMapping("/create")
+        @GetMapping("/create")
     public String showCreateForm(Model model) {
         model.addAttribute("student", new Student());
         return "students/create";
     }
 
-    /**
-     * Handle student creation form submission
-     */
-    @PostMapping("/create")
+        @PostMapping("/create")
     public String createStudent(@ModelAttribute Student student, RedirectAttributes redirectAttributes) {
         try {
             studentService.createStudent(student);
@@ -70,10 +57,7 @@ public class StudentController {
         }
     }
 
-    /**
-     * Display student details
-     */
-    @GetMapping("/{id}")
+        @GetMapping("/{id}")
     public String viewStudent(@PathVariable Integer id, Model model) {
         try {
             Optional<Student> student = studentService.getStudentById(id);
@@ -94,10 +78,7 @@ public class StudentController {
         }
     }
 
-    /**
-     * Display student update form
-     */
-    @GetMapping("/{id}/edit")
+        @GetMapping("/{id}/edit")
     public String showUpdateForm(@PathVariable Integer id, Model model) {
         try {
             Optional<Student> student = studentService.getStudentById(id);
@@ -114,10 +95,7 @@ public class StudentController {
         }
     }
 
-    /**
-     * Handle student update form submission
-     */
-    @PostMapping("/{id}/edit")
+        @PostMapping("/{id}/edit")
     public String updateStudent(@PathVariable Integer id, @ModelAttribute Student student, 
                                RedirectAttributes redirectAttributes) {
         try {
@@ -134,10 +112,7 @@ public class StudentController {
         }
     }
 
-    /**
-     * Delete a student
-     */
-    @GetMapping("/{id}/delete")
+        @GetMapping("/{id}/delete")
     public String deleteStudent(@PathVariable Integer id, RedirectAttributes redirectAttributes) {
         try {
             studentService.deleteStudent(id);
@@ -149,10 +124,7 @@ public class StudentController {
         }
     }
 
-    /**
-     * Display all student-course enrollments (inner join view)
-     */
-    @GetMapping("/enrollments/view")
+        @GetMapping("/enrollments/view")
     public String viewEnrollments(Model model) {
         try {
             List<StudentCourseDTO> enrollments = studentService.getAllStudentCourses();
@@ -164,10 +136,7 @@ public class StudentController {
         }
     }
 
-    /**
-     * Enroll student in a course
-     */
-    @PostMapping("/{studentId}/enroll/{courseId}")
+        @PostMapping("/{studentId}/enroll/{courseId}")
     public String enrollCourse(@PathVariable Integer studentId, @PathVariable Integer courseId,
                               RedirectAttributes redirectAttributes) {
         try {
@@ -180,10 +149,7 @@ public class StudentController {
         }
     }
 
-    /**
-     * Remove student from a course
-     */
-    @GetMapping("/{studentId}/drop/{courseId}")
+        @GetMapping("/{studentId}/drop/{courseId}")
     public String dropCourse(@PathVariable Integer studentId, @PathVariable Integer courseId,
                             RedirectAttributes redirectAttributes) {
         try {

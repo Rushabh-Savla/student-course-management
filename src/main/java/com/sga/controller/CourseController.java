@@ -11,10 +11,6 @@ import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Controller for Course Management
- * Handles all HTTP requests related to Course operations
- */
 @Controller
 @RequestMapping("/courses")
 public class CourseController {
@@ -22,10 +18,7 @@ public class CourseController {
     @Autowired
     private CourseService courseService;
 
-    /**
-     * Display list of all courses
-     */
-    @GetMapping
+        @GetMapping
     public String listCourses(Model model) {
         try {
             List<Course> courses = courseService.getAllCourses();
@@ -37,19 +30,13 @@ public class CourseController {
         }
     }
 
-    /**
-     * Display course creation form
-     */
-    @GetMapping("/create")
+        @GetMapping("/create")
     public String showCreateForm(Model model) {
         model.addAttribute("course", new Course());
         return "courses/create";
     }
 
-    /**
-     * Handle course creation form submission
-     */
-    @PostMapping("/create")
+        @PostMapping("/create")
     public String createCourse(@ModelAttribute Course course, RedirectAttributes redirectAttributes) {
         try {
             courseService.createCourse(course);
@@ -64,10 +51,7 @@ public class CourseController {
         }
     }
 
-    /**
-     * Display course details
-     */
-    @GetMapping("/{id}")
+        @GetMapping("/{id}")
     public String viewCourse(@PathVariable Integer id, Model model) {
         try {
             Optional<Course> course = courseService.getCourseById(id);
@@ -85,10 +69,7 @@ public class CourseController {
         }
     }
 
-    /**
-     * Display course update form
-     */
-    @GetMapping("/{id}/edit")
+        @GetMapping("/{id}/edit")
     public String showUpdateForm(@PathVariable Integer id, Model model) {
         try {
             Optional<Course> course = courseService.getCourseById(id);
@@ -105,10 +86,7 @@ public class CourseController {
         }
     }
 
-    /**
-     * Handle course update form submission
-     */
-    @PostMapping("/{id}/edit")
+        @PostMapping("/{id}/edit")
     public String updateCourse(@PathVariable Integer id, @ModelAttribute Course course,
                               RedirectAttributes redirectAttributes) {
         try {
@@ -125,10 +103,7 @@ public class CourseController {
         }
     }
 
-    /**
-     * Delete a course
-     */
-    @GetMapping("/{id}/delete")
+        @GetMapping("/{id}/delete")
     public String deleteCourse(@PathVariable Integer id, RedirectAttributes redirectAttributes) {
         try {
             courseService.deleteCourse(id);

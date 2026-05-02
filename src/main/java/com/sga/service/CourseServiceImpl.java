@@ -9,9 +9,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Service Implementation for Course
- */
 @Service
 @Transactional
 public class CourseServiceImpl implements CourseService {
@@ -19,38 +16,25 @@ public class CourseServiceImpl implements CourseService {
     @Autowired
     private CourseRepository courseRepository;
 
-    /**
-     * Create a new course
-     */
-    @Override
+        @Override
     public Course createCourse(Course course) {
-        // Check if course code already exists
         if (courseRepository.findByCourseCode(course.getCourseCode()).isPresent()) {
             throw new IllegalArgumentException("Course code already exists: " + course.getCourseCode());
         }
         return courseRepository.save(course);
     }
 
-    /**
-     * Get course by ID
-     */
-    @Override
+        @Override
     public Optional<Course> getCourseById(Integer id) {
         return courseRepository.findById(id);
     }
 
-    /**
-     * Get all courses
-     */
-    @Override
+        @Override
     public List<Course> getAllCourses() {
         return courseRepository.findAll();
     }
 
-    /**
-     * Update an existing course
-     */
-    @Override
+        @Override
     public Course updateCourse(Course course) {
         if (!courseRepository.existsById(course.getCourseId())) {
             throw new IllegalArgumentException("Course not found with ID: " + course.getCourseId());
@@ -58,10 +42,7 @@ public class CourseServiceImpl implements CourseService {
         return courseRepository.save(course);
     }
 
-    /**
-     * Delete a course
-     */
-    @Override
+        @Override
     public void deleteCourse(Integer id) {
         if (!courseRepository.existsById(id)) {
             throw new IllegalArgumentException("Course not found with ID: " + id);
@@ -69,42 +50,27 @@ public class CourseServiceImpl implements CourseService {
         courseRepository.deleteById(id);
     }
 
-    /**
-     * Find course by course code
-     */
-    @Override
+        @Override
     public Optional<Course> findByCourseCode(String courseCode) {
         return courseRepository.findByCourseCode(courseCode);
     }
 
-    /**
-     * Find courses by semester
-     */
-    @Override
+        @Override
     public List<Course> findCoursesBySemester(String semester) {
         return courseRepository.findBySemester(semester);
     }
 
-    /**
-     * Find courses by instructor
-     */
-    @Override
+        @Override
     public List<Course> findCoursesByInstructor(String instructor) {
         return courseRepository.findByInstructor(instructor);
     }
 
-    /**
-     * Find courses by minimum credits
-     */
-    @Override
+        @Override
     public List<Course> findCoursesByCredits(Integer minCredits) {
         return courseRepository.findByCreditsGreaterThanEqual(minCredits);
     }
 
-    /**
-     * Get courses with enrolled students
-     */
-    @Override
+        @Override
     public List<Course> getCoursesWithEnrolledStudents() {
         return courseRepository.findCoursesWithEnrolledStudents();
     }

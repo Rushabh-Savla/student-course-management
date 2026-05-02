@@ -5,10 +5,6 @@ import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Set;
 
-/**
- * Student Entity Class
- * Represents a student with their information and enrolled courses
- */
 @Entity
 @Table(name = "students")
 public class Student implements Serializable {
@@ -42,8 +38,6 @@ public class Student implements Serializable {
             inverseJoinColumns = @JoinColumn(name = "course_id")
     )
     private Set<Course> courses = new HashSet<>();
-
-    // Constructors
     public Student() {
     }
 
@@ -54,8 +48,6 @@ public class Student implements Serializable {
         this.enrollmentDate = enrollmentDate;
         this.gpa = gpa;
     }
-
-    // Getters and Setters
     public Integer getStudentId() {
         return studentId;
     }

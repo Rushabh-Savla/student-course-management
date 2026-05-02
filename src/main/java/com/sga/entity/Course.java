@@ -5,10 +5,6 @@ import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Set;
 
-/**
- * Course Entity Class
- * Represents a course with its information and enrolled students
- */
 @Entity
 @Table(name = "courses")
 public class Course implements Serializable {
@@ -43,8 +39,6 @@ public class Course implements Serializable {
 
     @ManyToMany(mappedBy = "courses", fetch = FetchType.LAZY)
     private Set<Student> students = new HashSet<>();
-
-    // Constructors
     public Course() {
     }
 
@@ -58,8 +52,6 @@ public class Course implements Serializable {
         this.semester = semester;
         this.maxStudents = maxStudents;
     }
-
-    // Getters and Setters
     public Integer getCourseId() {
         return courseId;
     }
