@@ -1,5 +1,6 @@
 package com.sga.entity;
 
+import lombok.*;
 import javax.persistence.*;
 import java.io.Serializable;
 import java.util.HashSet;
@@ -7,6 +8,9 @@ import java.util.Set;
 
 @Entity
 @Table(name = "courses")
+@Getter @Setter
+@NoArgsConstructor
+@ToString(exclude = "students")
 public class Course implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -39,10 +43,8 @@ public class Course implements Serializable {
 
     @ManyToMany(mappedBy = "courses", fetch = FetchType.LAZY)
     private Set<Student> students = new HashSet<>();
-    public Course() {
-    }
 
-    public Course(String courseCode, String courseName, String description, 
+    public Course(String courseCode, String courseName, String description,
                   String instructor, Integer credits, String semester, Integer maxStudents) {
         this.courseCode = courseCode;
         this.courseName = courseName;
@@ -51,90 +53,5 @@ public class Course implements Serializable {
         this.credits = credits;
         this.semester = semester;
         this.maxStudents = maxStudents;
-    }
-    public Integer getCourseId() {
-        return courseId;
-    }
-
-    public void setCourseId(Integer courseId) {
-        this.courseId = courseId;
-    }
-
-    public String getCourseCode() {
-        return courseCode;
-    }
-
-    public void setCourseCode(String courseCode) {
-        this.courseCode = courseCode;
-    }
-
-    public String getCourseName() {
-        return courseName;
-    }
-
-    public void setCourseName(String courseName) {
-        this.courseName = courseName;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public String getInstructor() {
-        return instructor;
-    }
-
-    public void setInstructor(String instructor) {
-        this.instructor = instructor;
-    }
-
-    public Integer getCredits() {
-        return credits;
-    }
-
-    public void setCredits(Integer credits) {
-        this.credits = credits;
-    }
-
-    public String getSemester() {
-        return semester;
-    }
-
-    public void setSemester(String semester) {
-        this.semester = semester;
-    }
-
-    public Integer getMaxStudents() {
-        return maxStudents;
-    }
-
-    public void setMaxStudents(Integer maxStudents) {
-        this.maxStudents = maxStudents;
-    }
-
-    public Set<Student> getStudents() {
-        return students;
-    }
-
-    public void setStudents(Set<Student> students) {
-        this.students = students;
-    }
-
-    @Override
-    public String toString() {
-        return "Course{" +
-                "courseId=" + courseId +
-                ", courseCode='" + courseCode + '\'' +
-                ", courseName='" + courseName + '\'' +
-                ", description='" + description + '\'' +
-                ", instructor='" + instructor + '\'' +
-                ", credits=" + credits +
-                ", semester='" + semester + '\'' +
-                ", maxStudents=" + maxStudents +
-                '}';
     }
 }
